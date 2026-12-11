@@ -1,0 +1,616 @@
+/* ==UserStyle==
+@name           SQLBolt Midnight
+@namespace      github.com/Vibhu4/sqlbolt-midnight
+@version        1.3.0
+@description    A true-black, site-wide dark theme for SQLBolt lessons and interactive exercises.
+@author         Vibhu
+@license        MIT
+==/UserStyle== */
+
+@-moz-document domain("sqlbolt.com") {
+  :root {
+    color-scheme: dark !important;
+    background: #000 !important;
+    --sb-bg: #000;
+    --sb-surface: #070707;
+    --sb-surface-2: #101010;
+    --sb-surface-3: #171717;
+    --sb-border: #292929;
+    --sb-border-strong: #414141;
+    --sb-text: #ededed;
+    --sb-text-soft: #d0d0d0;
+    --sb-muted: #9b9b9b;
+    --sb-accent: #74e8d4;
+    --sb-accent-hover: #a0f5e6;
+    --sb-link: #80caff;
+    --sb-code: #020202;
+    --sb-success: #91e6ad;
+    --sb-warning: #f3cd83;
+    --sb-danger: #ff9ca5;
+  }
+
+  /* Base canvas. This is deliberately pure black. */
+  html,
+  body {
+    min-height: 100% !important;
+    background: #000 !important;
+    background-color: #000 !important;
+    color: var(--sb-text) !important;
+    color-scheme: dark !important;
+  }
+
+  body {
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+      "Segoe UI", sans-serif !important;
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /*
+   * Site-wide light-surface neutralizer.
+   * SQLBolt uses several legacy wrappers and inline/light-theme backgrounds
+   * for lesson examples. Clear background fills/images/shadows on every DOM
+   * element so an unknown wrapper can never retain a white/beige panel.
+   * Semantic dark surfaces are reapplied below (tables, editors, controls).
+   * Images, video, canvas and SVG artwork are excluded to preserve media.
+   */
+  :where(body *:not(img):not(video):not(canvas):not(svg):not(iframe)) {
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    color: inherit !important;
+  }
+
+  :where(body *)::before,
+  :where(body *)::after {
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    color: inherit !important;
+  }
+
+  /* Keep page-level wrappers on the true-black canvas. */
+  #container,
+  #main,
+  #main-content,
+  #content,
+  #lesson,
+  main,
+  .container,
+  .container-fluid,
+  .row,
+  [class*="col-"] {
+    background-color: transparent !important;
+    color: var(--sb-text) !important;
+  }
+
+  /* Typography and links. */
+  h1, h2, h3, h4, h5, h6 {
+    color: #f5f5f5 !important;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+
+  p, li, dd, dt, label, small, figcaption {
+    color: var(--sb-text-soft) !important;
+  }
+
+  a,
+  a:visited {
+    color: var(--sb-link) !important;
+    text-decoration-color: rgba(128, 202, 255, 0.4) !important;
+    text-underline-offset: 3px;
+  }
+
+  a:hover,
+  a:focus-visible {
+    color: #b6e5ff !important;
+    text-decoration-color: currentColor !important;
+  }
+
+  hr {
+    border: 0 !important;
+    border-top: 1px solid var(--sb-border) !important;
+    opacity: 1 !important;
+  }
+
+  ::selection {
+    color: #000 !important;
+    background: var(--sb-accent) !important;
+  }
+
+  /* Header, lesson navigation and menus. */
+  #header,
+  .header,
+  header,
+  .navbar,
+  .navbar-default,
+  .navbar-inverse,
+  #menu_container,
+  .menu_container {
+    color: var(--sb-text) !important;
+    background: #050505 !important;
+    background-color: #050505 !important;
+    border-color: var(--sb-border) !important;
+  }
+
+  #menu_container,
+  .menu_container {
+    padding: 10px 14px;
+    border: 1px solid var(--sb-border) !important;
+    border-radius: 10px;
+  }
+
+  #menu_buttons,
+  .menu_buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  #menu_buttons a,
+  .menu_buttons a,
+  #menu_buttons > *,
+  .menu_buttons > * {
+    color: var(--sb-text-soft) !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    border-radius: 7px;
+    padding: 6px 10px;
+    text-decoration: none !important;
+  }
+
+  #menu_buttons a:hover,
+  .menu_buttons a:hover,
+  #menu_buttons .active,
+  .menu_buttons .active,
+  #menu_buttons .selected,
+  .menu_buttons .selected,
+  #menu_buttons a[aria-current],
+  .menu_buttons a[aria-current] {
+    color: var(--sb-accent) !important;
+    background: rgba(116, 232, 212, 0.1) !important;
+    border-color: rgba(116, 232, 212, 0.25) !important;
+  }
+
+  .navbar a,
+  .navbar-default .navbar-nav > li > a,
+  .navbar-inverse .navbar-nav > li > a,
+  .navbar-default .navbar-brand,
+  .navbar-inverse .navbar-brand {
+    color: var(--sb-text-soft) !important;
+  }
+
+  /* Every possible lesson/example wrapper stays dark, even if its class is unknown. */
+  .lesson,
+  .lesson-content,
+  .lesson_container,
+  .lesson-container,
+  .tutorial,
+  .tutorial-content,
+  .dyk,
+  .alert,
+  .well,
+  blockquote,
+  .panel,
+  .panel-default,
+  .callout,
+  .note,
+  .tip,
+  .example,
+  .example-box,
+  .example_box,
+  .example-container,
+  .example_container,
+  .code-example,
+  .code_example,
+  .code-sample,
+  .code_sample,
+  .query-example,
+  .query_example,
+  .syntax-example,
+  .syntax_example,
+  figure {
+    color: var(--sb-text-soft) !important;
+    background: #050505 !important;
+    background-color: #050505 !important;
+    background-image: none !important;
+    border-color: var(--sb-border) !important;
+    box-shadow: none !important;
+  }
+
+  /* Catch wrappers regardless of whether PRE is a direct child or nested deeper. */
+  html body :is(div, section, article, figure, td, blockquote):has(pre) {
+    color: var(--sb-text-soft) !important;
+    background-color: #050505 !important;
+    background-image: none !important;
+    border-color: var(--sb-border) !important;
+    box-shadow: none !important;
+  }
+
+  blockquote {
+    border-left: 3px solid var(--sb-accent) !important;
+  }
+
+  .panel-heading,
+  .panel-footer,
+  .panel-default > .panel-heading {
+    color: #f0f0f0 !important;
+    background: #111 !important;
+    background-color: #111 !important;
+    border-color: var(--sb-border) !important;
+  }
+
+  .panel-body {
+    color: var(--sb-text-soft) !important;
+    background: #070707 !important;
+    background-color: #070707 !important;
+  }
+
+  /* Code samples and inline code. */
+  pre,
+  pre code,
+  code.block,
+  .hljs,
+  .highlight,
+  .CodeMirror,
+  .CodeMirror-scroll,
+  .CodeMirror-gutters,
+  .ace_editor,
+  .ace_gutter,
+  .ace_scroller,
+  .ace_content {
+    color: #e4e9ee !important;
+    background: #020202 !important;
+    background-color: #020202 !important;
+    background-image: none !important;
+    border-color: #303030 !important;
+    text-shadow: none !important;
+  }
+
+  pre {
+    padding: 13px 15px !important;
+    border: 1px solid #303030 !important;
+    border-radius: 7px !important;
+    overflow: auto !important;
+  }
+
+  pre code {
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+  }
+
+  code,
+  kbd,
+  samp {
+    color: #a7f0df !important;
+    background: rgba(116, 232, 212, 0.09) !important;
+    border: 1px solid rgba(116, 232, 212, 0.12) !important;
+    border-radius: 4px;
+    padding: 0.1em 0.32em;
+    text-shadow: none !important;
+  }
+
+  pre code,
+  .hljs code {
+    color: #e4e9ee !important;
+    background: transparent !important;
+    border: 0 !important;
+  }
+
+  .hljs-comment, .hljs-quote, .cm-comment, .ace_comment { color: #87919b !important; }
+  .hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-name,
+  .cm-keyword, .cm-operator, .cm-builtin, .ace_keyword { color: #c4a7ff !important; }
+  .hljs-string, .hljs-attr, .hljs-template-tag, .cm-string, .ace_string { color: #a6e3a1 !important; }
+  .hljs-number, .hljs-symbol, .hljs-bullet, .cm-number, .ace_constant.ace_numeric { color: #f6c982 !important; }
+  .hljs-title, .hljs-function, .hljs-built_in, .ace_support.ace_function { color: #7dd3fc !important; }
+
+  /* Exercise workspace, SQL editor and output region. */
+  #exercise,
+  #exercise_container,
+  #exercise-container,
+  .exercise,
+  .exercise-container,
+  .exercise_container,
+  .exercise-area,
+  .exercise_area,
+  #task_container,
+  #task-container,
+  .task-container,
+  .task_container,
+  #results,
+  #query_results,
+  #query-results,
+  .query-results,
+  .query_results,
+  .result-container,
+  .result_container,
+  .query-editor,
+  .query_editor,
+  #query-editor,
+  #query_editor,
+  .editor-container,
+  .editor_container {
+    color: var(--sb-text) !important;
+    background: #050505 !important;
+    background-color: #050505 !important;
+    border-color: var(--sb-border) !important;
+    box-shadow: none !important;
+  }
+
+  textarea,
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  [contenteditable="true"],
+  .form-control,
+  .CodeMirror,
+  .ace_editor {
+    color: #ededed !important;
+    caret-color: var(--sb-accent) !important;
+    background: #020202 !important;
+    background-color: #020202 !important;
+    border: 1px solid var(--sb-border-strong) !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+  }
+
+  textarea,
+  input,
+  select {
+    padding: 8px 10px;
+  }
+
+  textarea::placeholder,
+  input::placeholder,
+  ::placeholder {
+    color: #888 !important;
+    opacity: 1 !important;
+  }
+
+  textarea:focus,
+  input:focus,
+  select:focus,
+  [contenteditable="true"]:focus,
+  .CodeMirror-focused,
+  .form-control:focus {
+    outline: 2px solid rgba(116, 232, 212, 0.25) !important;
+    outline-offset: 1px;
+    border-color: var(--sb-accent) !important;
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--sb-accent);
+  }
+
+  /* All lesson tables and query-result tables: no light rows can survive. */
+  html body table,
+  html body .table,
+  html body .table-striped,
+  html body .table-bordered,
+  html body .table-hover,
+  html body .table-responsive > table {
+    width: 100%;
+    color: #dedede !important;
+    background: #030303 !important;
+    background-color: #030303 !important;
+    background-image: none !important;
+    border-color: #292929 !important;
+    border-collapse: collapse !important;
+    box-shadow: none !important;
+  }
+
+  html body table thead,
+  html body table tbody,
+  html body table tfoot,
+  html body .table thead,
+  html body .table tbody,
+  html body .table tfoot {
+    color: #dedede !important;
+    background: #030303 !important;
+    background-color: #030303 !important;
+  }
+
+  html body table th,
+  html body .table th,
+  html body table thead td,
+  html body .table thead td {
+    color: #f2f2f2 !important;
+    background: #111 !important;
+    background-color: #111 !important;
+    background-image: none !important;
+    border: 1px solid #333 !important;
+    font-weight: 650 !important;
+  }
+
+  html body table td,
+  html body .table td,
+  html body table tbody th,
+  html body .table tbody th {
+    color: #dedede !important;
+    background: #070707 !important;
+    background-color: #070707 !important;
+    background-image: none !important;
+    border: 1px solid #292929 !important;
+    text-shadow: none !important;
+  }
+
+  html body table tbody tr:nth-child(even) > td,
+  html body table tbody tr:nth-child(even) > th,
+  html body .table-striped > tbody > tr:nth-of-type(even) > td,
+  html body .table-striped > tbody > tr:nth-of-type(even) > th {
+    background: #0d0d0d !important;
+    background-color: #0d0d0d !important;
+  }
+
+  html body table tbody tr:hover > td,
+  html body table tbody tr:hover > th,
+  html body .table-hover > tbody > tr:hover > td,
+  html body .table-hover > tbody > tr:hover > th {
+    color: #fff !important;
+    background: #1a1a1a !important;
+    background-color: #1a1a1a !important;
+  }
+
+  /* Buttons, links styled as buttons, and disabled exercise controls. */
+  html body button,
+  html body input[type="button"],
+  html body input[type="submit"],
+  html body input[type="reset"],
+  html body [role="button"],
+  html body .button,
+  html body .btn,
+  html body a.btn {
+    color: #ededed !important;
+    background: #151515 !important;
+    background-color: #151515 !important;
+    border: 1px solid #393939 !important;
+    border-radius: 7px !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  html body button:hover,
+  html body input[type="button"]:hover,
+  html body input[type="submit"]:hover,
+  html body input[type="reset"]:hover,
+  html body [role="button"]:hover,
+  html body .button:hover,
+  html body .btn:hover,
+  html body a.btn:hover {
+    color: var(--sb-accent) !important;
+    background: #202020 !important;
+    background-color: #202020 !important;
+    border-color: #5dbaaa !important;
+  }
+
+  html body button:disabled,
+  html body input:disabled,
+  html body [aria-disabled="true"],
+  html body .disabled,
+  html body .btn.disabled,
+  html body .btn[disabled] {
+    color: #999 !important;
+    background: #101010 !important;
+    background-color: #101010 !important;
+    border-color: #2b2b2b !important;
+    opacity: 1 !important;
+  }
+
+  html body .btn-primary,
+  html body .btn-success,
+  html body .btn-info {
+    color: #00130f !important;
+    background: var(--sb-accent) !important;
+    background-color: var(--sb-accent) !important;
+    border-color: var(--sb-accent) !important;
+    font-weight: 650;
+  }
+
+  html body .btn-primary:hover,
+  html body .btn-success:hover,
+  html body .btn-info:hover {
+    color: #00130f !important;
+    background: var(--sb-accent-hover) !important;
+    background-color: var(--sb-accent-hover) !important;
+  }
+
+  /* Bootstrap menus, tabs, modal surfaces and lists. */
+  html body .pagination > li > a,
+  html body .pagination > li > span,
+  html body .list-group-item,
+  html body .modal-content,
+  html body .dropdown-menu,
+  html body .popover {
+    color: var(--sb-text-soft) !important;
+    background: #080808 !important;
+    background-color: #080808 !important;
+    border-color: var(--sb-border) !important;
+  }
+
+  html body .pagination > .active > a,
+  html body .pagination > .active > span {
+    color: #00130f !important;
+    background: var(--sb-accent) !important;
+    background-color: var(--sb-accent) !important;
+    border-color: var(--sb-accent) !important;
+  }
+
+  html body .panel-heading,
+  html body .panel-footer,
+  html body .tab-content,
+  html body .nav-tabs > li > a,
+  html body .dropdown-menu > li > a {
+    color: #e5e5e5 !important;
+    background: #101010 !important;
+    background-color: #101010 !important;
+    border-color: var(--sb-border) !important;
+  }
+
+  html body .nav-tabs > li.active > a,
+  html body .nav-tabs > li.active > a:hover,
+  html body .nav-tabs > li.active > a:focus {
+    color: var(--sb-accent) !important;
+    background: #030303 !important;
+    background-color: #030303 !important;
+    border-color: #333 #333 #030303 !important;
+  }
+
+  /* Status text, footer and form feedback. */
+  html body .text-muted,
+  html body .help-block,
+  html body .muted,
+  html body small {
+    color: var(--sb-muted) !important;
+  }
+
+  html body .text-success,
+  html body .has-success { color: var(--sb-success) !important; }
+  html body .text-warning,
+  html body .has-warning { color: var(--sb-warning) !important; }
+  html body .text-danger,
+  html body .has-error { color: var(--sb-danger) !important; }
+
+  html body footer,
+  html body #footer,
+  html body .footer {
+    color: var(--sb-muted) !important;
+    background: #000 !important;
+    background-color: #000 !important;
+    border-top: 1px solid #222 !important;
+  }
+
+  /* Scrollbars. */
+  ::-webkit-scrollbar { width: 11px; height: 11px; }
+  ::-webkit-scrollbar-track { background: #000 !important; }
+  ::-webkit-scrollbar-thumb {
+    background: #363636 !important;
+    border: 2px solid #000 !important;
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: #555 !important; }
+
+  @media (max-width: 767px) {
+    #menu_container,
+    .menu_container { padding: 8px; border-radius: 8px; }
+    #menu_buttons a,
+    .menu_buttons a,
+    #menu_buttons > *,
+    .menu_buttons > * { padding: 5px 7px; font-size: 0.9rem; }
+    pre { padding: 10px !important; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
