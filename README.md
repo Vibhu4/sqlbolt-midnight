@@ -30,6 +30,7 @@ You can also submit the `.user.css` file to <https://userstyles.world/> for gall
 ## Changelog
 
 - **1.3.0** — Rebuilt the stylesheet around a site-wide light-background neutralizer. Unknown lesson/example wrappers no longer depend on guessed class names; image/media content is preserved and intended dark surfaces are reapplied to tables, editors, controls, menus and code samples.
+
 - **1.2.0** — First lesson-example wrapper pass.
 - **1.1.0** — Near-black palette and table overrides.
 - **1.0.0** — Initial release.
